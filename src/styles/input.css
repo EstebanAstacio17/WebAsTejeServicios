@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@source "../**/*.mjs";
+@source "../../public/js/**/*.js";
+
+@theme {
+  --color-brand-navy: #102a71;
+  --color-brand-navy-hover: #0c2159;
+  --color-brand-deep: #0b1b3f;
+  --color-brand-ink: #0f172a;
+  --color-brand-slate: #334155;
+  --color-brand-muted: #4e5d73;
+  --color-brand-teal: #0b6e82;
+  --color-brand-teal-hover: #085869;
+  --color-brand-teal-soft: #eef7f9;
+  --color-brand-eco: #157a42;
+  --color-brand-eco-hover: #116436;
+  --color-brand-eco-soft: #eef8f2;
+  --color-surface: #f7f9fc;
+  --color-border-hairline: #e2e8f0;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-brand-ink);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--color-brand-ink);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-brand-ink);
+    letter-spacing: -0.02em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Enlace de salto para accesibilidad por teclado */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  background: var(--color-brand-navy);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Escala tipográfica armónica y proporcional (320px -> 1920px+) */
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.6vw, 3.125rem);
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+.heading-page {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.heading-card {
+  font-family: var(--font-display);
+  font-size: clamp(1.075rem, 1.3vw, 1.25rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lead-copy {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--color-brand-slate);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-brand-teal);
+}
+
+/* Superficies minimalistas con geometría arquitectónica limpia */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.surface-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px -12px rgba(16, 42, 113, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Retícula arquitectónica ultra sutil para bloques corporativos oscuros */
+.arch-dark-band {
+  background-color: var(--color-brand-deep);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Botones corporativos sobrios y accesibles (mínimo 44px de altura táctil) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-brand-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-navy-hover);
+  box-shadow: 0 6px 18px -6px rgba(16, 42, 113, 0.45);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: #ffffff;
+  color: var(--color-brand-navy);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-brand-navy);
+  background-color: #f8fafc;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-brand-eco);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--color-brand-eco-hover);
+  box-shadow: 0 6px 18px -6px rgba(21, 122, 66, 0.42);
+}
+
+.btn-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: #ffffff;
+  color: var(--color-brand-deep);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-on-dark:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-ghost-dark:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Campos de formulario consistentes y táctiles */
+.input-field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.6875rem 0.9375rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.625rem;
+  background-color: #ffffff;
+  color: var(--color-brand-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.input-field::placeholder {
+  color: #64748b;
+}
+
+.input-field:hover {
+  border-color: #94a3b8;
+}
+
+.input-field:focus {
+  border-color: var(--color-brand-teal);
+  box-shadow: 0 0 0 3px rgba(11, 110, 130, 0.14);
+  outline: none;
+}
+
+/* Navegación activa limpia */
+.nav-link {
+  position: relative;
+  color: var(--color-brand-slate);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-brand-navy);
+  background-color: #f1f5f9;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-brand-navy);
+  font-weight: 600;
+  background-color: #eef4ff;
+}
+
+/* Acordeón FAQ nativo <details> sin dependencias JS */
+details.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item .faq-chevron {
+  transition: transform 0.2s ease;
+}
+
+details.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Botón flotante discreto respetando área segura móvil */
+.floating-wa {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+}
+
+/* Respeto de accesibilidad a reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Reglas limpias de impresión para Certificados y Documentos Legales */
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-area {
+    border: 1.5px solid #102a71 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

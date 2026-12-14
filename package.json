@@ -1,0 +1,20 @@
+{
+  "name": "web-as-teje-servicios",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web corporativo de AS Servicios (AS-Teje Servicios SRL) - Control de plagas, protección anti-termitas y bioseguridad en República Dominicana",
+  "scripts": {
+    "optimize:assets": "node scripts/optimize-assets.mjs",
+    "build:html": "node scripts/build.mjs",
+    "build:css": "tailwindcss -i src/styles/input.css -o public/css/main.min.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "verify": "node scripts/verify.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
