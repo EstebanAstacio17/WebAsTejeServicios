@@ -104,7 +104,7 @@
     }
 
     const waMessage = [
-      'Hola AS Servicios, realicé una estimación en el cotizador web y deseo coordinar inspección técnica:',
+      'Hola AS-Teje Servicios, realicé una estimación en el cotizador web y deseo coordinar inspección técnica:',
       `- Servicio: ${svcLabel}`,
       `- Área estimada: ${area} m²`,
       `- Frecuencia: ${freqLabel}`,

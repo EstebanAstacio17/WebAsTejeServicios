@@ -9,8 +9,8 @@ export function renderNosotrosPage() {
     <section class="bg-surface py-16 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <div class="eyebrow mb-2">Testimonios</div>
-          <h2 class="heading-section text-brand-ink">Lo que opinan nuestros clientes</h2>
+          <div class="eyebrow mb-2">Referencias</div>
+          <h2 class="heading-section text-brand-ink">Lo que comparten nuestros clientes</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           ${TESTIMONIALS.map(
@@ -29,7 +29,6 @@ export function renderNosotrosPage() {
       : '';
 
   const content = `
-    <!-- Encabezado -->
     <section class="bg-surface border-b border-slate-200/80 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Ruta de navegación" class="text-xs text-brand-muted mb-4">
@@ -39,31 +38,30 @@ export function renderNosotrosPage() {
         </nav>
 
         <div class="max-w-3xl">
-          <div class="eyebrow mb-3">Trayectoria y respaldo desde ${SITE.foundedYear}</div>
+          <div class="eyebrow mb-3">Sobre AS-Teje Servicios · Desde ${SITE.foundedYear}</div>
           <h1 class="heading-page text-brand-ink">
-            Formalidad técnica y compromiso ambiental en cada intervención
+            Trabajo bien hecho, formalidad legal y cuidado real del entorno
           </h1>
           <p class="lead-copy mt-4">
-            ${SITE.brandName} (${SITE.legalName}) es una empresa dominicana dedicada a la prevención, control y manejo integral de plagas para obras civiles, operaciones portuarias, industrias, instituciones y hogares.
+            ${SITE.legalName} es una empresa dominicana dedicada a la prevención, control integral de plagas y protección de estructuras para constructoras, puertos, industrias, instituciones y familias.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Historia y cifras verificables -->
     <section class="bg-white py-14 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div class="lg:col-span-7 space-y-5 text-[15px] sm:text-base text-brand-slate leading-relaxed min-w-0">
-            <h2 class="heading-section text-brand-ink">Nuestro enfoque profesional</h2>
+            <h2 class="heading-section text-brand-ink">Quiénes somos y cómo entendemos nuestro oficio</h2>
             <p>
-              Desde ${SITE.foundedYear}, trabajamos con rigor técnico, capacitación continua y métodos certificados para ofrecer controles preventivos y correctivos adaptados a la realidad climática y estructural de la República Dominicana.
+              Nacimos en ${SITE.foundedYear} con una meta concreta: ofrecer en República Dominicana un servicio de control de plagas que responda con la seriedad que exigen una obra civil, una auditoría sanitaria o el cuidado de un hogar.
             </p>
             <p>
-              Combinamos formulaciones aprobadas por el Ministerio de Salud Pública, dosificaciones precisas y acompañamiento posterior a la aplicación. Nuestro trabajo abarca desde tratamientos pre-vaciado en zapatas con garantías escritas de 5 a 15 años y fumigación fitosanitaria portuaria NIMF-15, hasta programas de Manejo Integrado de Plagas (MIP) para zonas francas, almacenes, colegios y condominios.
+              No creemos en aplicar productos sin diagnóstico ni en desaparecer después de cobrar. En cada proyecto revisamos la estructura, elegimos formulaciones registradas ante el Ministerio de Salud Pública, dosificamos con exactitud y damos seguimiento real. Hoy respaldamos obras desde las zapatas con garantías de 5 a 15 años, operaciones portuarias NIMF-15, programas MIP en almacenes y servicios discretos para colegios, oficinas y condominios.
             </p>
             <p>
-              Creemos en relaciones comerciales transparentes basadas en formalidad fiscal, cumplimiento normativo y educación preventiva. Cada certificado emitido refleja nuestra responsabilidad hacia la seguridad de las personas y el cuidado del entorno.
+              Nuestro lema, <strong>“${SITE.slogan}”</strong>, resume lo que buscamos en cada visita: resolver el problema de raíz cuidando a las personas que habitan o trabajan en el lugar y reduciendo al mínimo el impacto ambiental.
             </p>
           </div>
 
@@ -74,11 +72,11 @@ export function renderNosotrosPage() {
             </div>
             <div class="surface-card p-5 sm:p-6">
               <div class="font-display font-bold text-3xl text-brand-navy">5+</div>
-              <p class="text-sm text-brand-slate mt-1.5">Años de trayectoria formal en RD</p>
+              <p class="text-sm text-brand-slate mt-1.5">Años de operación formal en RD</p>
             </div>
             <div class="surface-card p-5 sm:p-6">
               <div class="font-display font-bold text-3xl text-brand-navy">10+</div>
-              <p class="text-sm text-brand-slate mt-1.5">Sectores productivos respaldados</p>
+              <p class="text-sm text-brand-slate mt-1.5">Sectores atendidos en todo el país</p>
             </div>
             <div class="surface-card p-5 sm:p-6">
               <div class="font-display font-bold text-3xl text-brand-navy">5–15</div>
@@ -89,11 +87,10 @@ export function renderNosotrosPage() {
       </div>
     </section>
 
-    <!-- Misión, Visión y Valores -->
     <section class="bg-surface py-16 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <div class="eyebrow mb-2">Principios corporativos</div>
+          <div class="eyebrow mb-2">Principios de trabajo</div>
           <h2 class="heading-section text-brand-ink">Misión, visión y valores</h2>
         </div>
 
@@ -104,7 +101,7 @@ export function renderNosotrosPage() {
             </div>
             <h3 class="heading-card text-brand-ink mb-3">Misión</h3>
             <p class="text-sm text-brand-slate leading-relaxed">
-              Diseñar e implementar sistemas efectivos de prevención y control de plagas con rigor técnico y seguimiento continuo, protegiendo la salud y el patrimonio de cada cliente mientras dejamos una huella ecológica responsable.
+              Proteger la salud y el patrimonio de nuestros clientes mediante controles de plagas bien diagnosticados, seguros y con seguimiento real, dejando una huella ecológica responsable en cada servicio.
             </p>
           </div>
 
@@ -114,7 +111,7 @@ export function renderNosotrosPage() {
             </div>
             <h3 class="heading-card text-brand-ink mb-3">Visión</h3>
             <p class="text-sm text-brand-slate leading-relaxed">
-              Consolidarnos como referente en control de plagas y bioseguridad en República Dominicana por la calidad auditable de nuestros protocolos, la innovación en métodos ecológicos y la confianza de nuestros aliados.
+              Ser el aliado de referencia en República Dominicana en prevención estructural contra termitas, bioseguridad y Manejo Integrado de Plagas por la seriedad de nuestros resultados y el respaldo que ofrecemos.
             </p>
           </div>
 
@@ -126,15 +123,15 @@ export function renderNosotrosPage() {
             <ul class="space-y-2.5 text-sm text-slate-700">
               <li class="flex items-start gap-2">
                 <span class="text-brand-eco mt-0.5 shrink-0">${icon('check', 'w-4 h-4')}</span>
-                <span><strong>Confianza:</strong> procesos transparentes respaldados por garantías documentadas.</span>
+                <span><strong>Palabra cumplida:</strong> respaldamos cada trabajo con pólizas claras y seguimiento real.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-brand-eco mt-0.5 shrink-0">${icon('check', 'w-4 h-4')}</span>
-                <span><strong>Responsabilidad:</strong> cuidado estricto de la salud ocupacional y ambiental.</span>
+                <span><strong>Cuidado responsable:</strong> priorizamos la seguridad de las personas, mascotas y el ambiente.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-brand-eco mt-0.5 shrink-0">${icon('check', 'w-4 h-4')}</span>
-                <span><strong>Integridad:</strong> cumplimiento exacto de dosificaciones y normativas oficiales.</span>
+                <span><strong>Transparencia:</strong> explicamos qué aplicamos, en qué dosis y por qué, sin letra pequeña.</span>
               </li>
             </ul>
           </div>
@@ -142,14 +139,13 @@ export function renderNosotrosPage() {
       </div>
     </section>
 
-    <!-- Habilitaciones oficiales DGII y DGCP (grid limpio 100% responsive) -->
     <section class="bg-white py-16 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <div class="eyebrow mb-2">Formalidad legal y tributaria</div>
-          <h2 class="heading-section text-brand-ink">Empresa formalmente habilitada para operar</h2>
+          <h2 class="heading-section text-brand-ink">Habilitados ante las autoridades dominicanas</h2>
           <p class="text-[15px] text-brand-slate mt-2.5 leading-relaxed">
-            Cumplimos los requisitos sanitarios, fiscales y de contratación pública exigidos por las instituciones y grandes empresas en República Dominicana.
+            Operamos con toda la documentación sanitaria, fiscal y de compras públicas al día para trabajar sin trabas con empresas, fiduciarias e instituciones del Estado.
           </p>
         </div>
 
@@ -164,7 +160,7 @@ export function renderNosotrosPage() {
             <div class="min-w-0">
               <h3 class="heading-card text-brand-ink">Facturador Electrónico DGII</h3>
               <p class="text-sm text-brand-slate mt-1.5 leading-relaxed">
-                Emisión de Comprobantes Fiscales Electrónicos con crédito fiscal (e-CF E31 / B01) bajo la Ley 32-23. RNC ${SITE.rnc}.
+                Comprobantes Fiscales Electrónicos con crédito fiscal (e-CF E31 / B01) bajo la Ley 32-23. RNC ${SITE.rnc}.
               </p>
             </div>
           </div>
@@ -179,7 +175,7 @@ export function renderNosotrosPage() {
             <div class="min-w-0">
               <h3 class="heading-card text-brand-ink">Proveedor del Estado (DGCP)</h3>
               <p class="text-sm text-brand-slate mt-1.5 leading-relaxed">
-                Registro Nacional de Proveedores (RNP) activo y habilitado para licitaciones y compras públicas institucionales.
+                Registro Nacional de Proveedores (RNP) vigente y habilitado para licitaciones y compras institucionales.
               </p>
             </div>
           </div>
@@ -189,14 +185,13 @@ export function renderNosotrosPage() {
 
     ${testimonialsSection}
 
-    <!-- CTA final -->
     <section class="bg-surface py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="arch-dark-band rounded-2xl px-6 py-10 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl min-w-0">
-            <h2 class="heading-section !text-white">Converse con nuestro equipo técnico</h2>
+            <h2 class="heading-section !text-white">Converse directamente con nuestro equipo</h2>
             <p class="text-slate-300 text-[15px] mt-2.5 leading-relaxed">
-              Si está evaluando proveedores para una obra civil, almacén, condominio o proyecto institucional, podemos coordinar una reunión o visita técnica sin compromiso.
+              Si está evaluando proveedores para su constructora, almacén, condominio o proyecto institucional, con gusto coordinamos una reunión o visita técnica.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -205,7 +200,7 @@ export function renderNosotrosPage() {
               ${icon('arrowRight', 'w-4 h-4')}
             </a>
             <a href="/blog" class="btn-ghost-dark">
-              <span>Leer artículos técnicos</span>
+              <span>Leer nuestras guías</span>
             </a>
           </div>
         </div>
@@ -214,9 +209,9 @@ export function renderNosotrosPage() {
   `;
 
   return renderLayout({
-    title: 'Nosotros, trayectoria y habilitaciones oficiales | AS Servicios',
+    title: 'Nosotros, trayectoria y habilitaciones oficiales | AS-Teje Servicios',
     description:
-      'Conozca a AS Servicios (AS-Teje Servicios SRL): trayectoria desde 2021, Licencia MSP #084, Facturador Electrónico DGII (e-CF) y Proveedor del Estado (DGCP) en República Dominicana.',
+      'Conozca a AS-Teje Servicios SRL: trayectoria desde 2021, Licencia MSP #084, Facturador Electrónico DGII (e-CF) y Proveedor del Estado (DGCP) en República Dominicana.',
     canonicalPath: '/nosotros',
     activePage: 'nosotros',
     schemaGraph: [

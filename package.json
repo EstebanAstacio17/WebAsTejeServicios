@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Sitio web corporativo de AS Servicios (AS-Teje Servicios SRL) - Control de plagas, protección anti-termitas y bioseguridad en República Dominicana",
+  "description": "Sitio web corporativo de AS-Teje Servicios (AS-Teje Servicios SRL) - Control de plagas, protección anti-termitas y bioseguridad en República Dominicana",
   "scripts": {
     "optimize:assets": "node scripts/optimize-assets.mjs",
     "build:html": "node scripts/build.mjs",

@@ -52,7 +52,7 @@ Sitemap: ${SITE.domain}/sitemap.xml
 function buildWebManifest() {
   return JSON.stringify(
     {
-      name: `${SITE.brandName} (${SITE.legalName})`,
+      name: SITE.legalName,
       short_name: SITE.brandName,
       description: 'Control de plagas certificado y protección estructural anti-termitas en República Dominicana.',
       start_url: '/',

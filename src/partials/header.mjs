@@ -25,7 +25,7 @@ export function renderHeader(activePage = 'home', basePrefix = '') {
     .join('\n          ');
 
   const waQuick = whatsappLink(
-    'Hola AS Servicios, deseo coordinar una inspección técnica o recibir más información.'
+    'Hola AS-Teje Servicios, deseo coordinar una inspección técnica o recibir más información.'
   );
 
   return `<header class="sticky top-0 z-50 site-header">
@@ -38,7 +38,7 @@ export function renderHeader(activePage = 'home', basePrefix = '') {
             <img src="${u.asset('imgs/logo-as-servicios.png')}" alt="Logotipo de ${SITE.brandName}" width="360" height="211" class="h-9 sm:h-10 w-auto object-contain" decoding="async">
           </picture>
           <span class="flex flex-col leading-tight">
-            <span class="font-display font-bold text-[17px] sm:text-lg tracking-tight text-brand-navy group-hover:text-brand-teal transition-colors">AS Servicios</span>
+            <span class="font-display font-bold text-[15px] sm:text-base xl:text-lg tracking-tight text-brand-navy group-hover:text-brand-teal transition-colors whitespace-nowrap">AS-Teje Servicios</span>
             <span class="hidden sm:inline lg:hidden xl:inline text-[12px] font-medium text-brand-muted">Control de plagas y bioseguridad</span>
           </span>
         </a>

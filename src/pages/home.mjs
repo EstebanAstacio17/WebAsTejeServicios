@@ -12,7 +12,7 @@ import { renderLayout, buildBusinessSchema } from '../layouts/base.mjs';
 
 export function renderHomePage() {
   const waHero = whatsappLink(
-    'Hola AS Servicios, deseo coordinar una inspección técnica o recibir una cotización.'
+    'Hola AS-Teje Servicios, deseo coordinar una inspección técnica o recibir una cotización.'
   );
 
   const credentialsHtml = CREDENTIALS.map(
@@ -75,7 +75,7 @@ export function renderHomePage() {
 
         <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <a href="/servicios#${svc.id}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-brand-teal transition-colors">
-            <span>Ver alcance técnico</span>
+            <span>Ver detalles del servicio</span>
             ${icon('arrowRight', 'w-4 h-4')}
           </a>
           <a href="${svc.ctaHref}" class="text-sm font-semibold text-brand-teal hover:text-brand-teal-hover transition-colors">
@@ -108,26 +108,24 @@ export function renderHomePage() {
   ).join('');
 
   const content = `
-    <!-- 1. HERO EDITORIAL MINIMALISTA (Propuesta de valor clara en 3 segundos) -->
+    <!-- 1. HERO EDITORIAL MINIMALISTA -->
     <section class="bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Columna de propuesta de valor y acciones -->
           <div class="lg:col-span-7 min-w-0">
             <div class="eyebrow mb-4">
               <span class="w-5 h-[2px] bg-brand-teal rounded-full" aria-hidden="true"></span>
-              <span>Ingeniería fitosanitaria · República Dominicana</span>
+              <span>Control de plagas y bioseguridad · República Dominicana</span>
             </div>
 
             <h1 class="heading-hero text-brand-ink max-w-2xl">
-              Control de plagas certificado y protección estructural anti-termitas
+              Control de plagas certificado y protección de estructuras contra termitas
             </h1>
 
             <p class="lead-copy mt-5 max-w-2xl">
-              Respaldamos obras civiles, terminales portuarias, industrias y hogares con barreras químicas pre-vaciado garantizadas de 5 a 15 años, programas MIP auditables y formulaciones seguras aprobadas por Salud Pública.
+              En AS-Teje Servicios protegemos obras en construcción, terminales portuarias, industrias, negocios y hogares con tratamientos preventivos en cimientos garantizados de 5 a 15 años, planes MIP y formulaciones aprobadas por Salud Pública.
             </p>
 
-            <!-- Botones de acción sin fricción -->
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
               <a href="/contacto" class="btn-primary">
                 <span>Solicitar inspección técnica</span>
@@ -139,7 +137,6 @@ export function renderHomePage() {
               </a>
             </div>
 
-            <!-- Canales directos visibles desde el primer pantallazo -->
             <div class="mt-7 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-brand-slate">
               <a href="${SITE.phoneHref}" class="inline-flex items-center gap-2 font-semibold text-brand-ink hover:text-brand-navy transition-colors">
                 ${icon('phone', 'w-4 h-4 text-brand-teal')}
@@ -151,17 +148,16 @@ export function renderHomePage() {
               </a>
               <span class="inline-flex items-center gap-2 text-brand-muted text-xs sm:text-sm">
                 ${icon('clock', 'w-4 h-4 text-slate-400')}
-                <span>Respuesta técnica en menos de 24 h</span>
+                <span>Respondemos en menos de 24 horas</span>
               </span>
             </div>
           </div>
 
-          <!-- Columna derecha: Ficha técnica de respaldo (sustituye efectos neón/IA) -->
           <div class="lg:col-span-5 min-w-0">
             <div class="surface-card overflow-hidden">
               <div class="bg-brand-deep text-white px-5 sm:px-6 py-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-sky-300">Respaldo operativo</p>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-sky-300">Respaldo comprobable</p>
                   <p class="font-display font-bold text-lg text-white mt-0.5">${SITE.legalName}</p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 rounded-md shrink-0">
@@ -173,11 +169,11 @@ export function renderHomePage() {
               <div class="p-6 grid grid-cols-2 gap-5">
                 <div class="min-w-0">
                   <div class="font-display font-bold text-2xl sm:text-3xl text-brand-navy">5–15 años</div>
-                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Garantía escrita en barreras pre-vaciado de zapatas.</p>
+                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Garantía escrita en tratamientos pre-vaciado de zapatas.</p>
                 </div>
                 <div class="min-w-0">
                   <div class="font-display font-bold text-2xl sm:text-3xl text-brand-navy">0 ppm</div>
-                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Lectura verificada en desgasificación portuaria.</p>
+                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Desgasificación medida en carga y contenedores.</p>
                 </div>
                 <div class="min-w-0 pt-4 border-t border-slate-100">
                   <div class="font-display font-bold text-2xl sm:text-3xl text-brand-navy">e-CF</div>
@@ -185,7 +181,7 @@ export function renderHomePage() {
                 </div>
                 <div class="min-w-0 pt-4 border-t border-slate-100">
                   <div class="font-display font-bold text-2xl sm:text-3xl text-brand-navy">24/7</div>
-                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Operaciones nocturnas y portuarias programadas.</p>
+                  <p class="text-xs sm:text-sm text-brand-slate mt-1 leading-snug">Horarios nocturnos y portuarios programados.</p>
                 </div>
               </div>
 
@@ -202,7 +198,7 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 2. FRANJA DE ACREDITACIONES Y CUMPLIMIENTO -->
+    <!-- 2. ACREDITACIONES OFICIALES -->
     <section class="bg-surface border-b border-slate-200/80 py-10 sm:py-12" aria-label="Habilitaciones y certificaciones oficiales">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -211,16 +207,16 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 3. CLIENTES CORPORATIVOS -->
+    <!-- 3. CLIENTES Y ALIANZAS -->
     <section class="bg-white py-14 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <div class="eyebrow mb-2">Trayectoria comprobada</div>
+          <div class="eyebrow mb-2">Clientes y alianzas</div>
           <h2 class="heading-section text-brand-ink">
-            Empresas e instituciones que confían en nuestros protocolos
+            Empresas e instituciones con las que trabajamos
           </h2>
           <p class="text-[15px] text-brand-slate mt-2.5 leading-relaxed">
-            Acompañamos a constructoras, operadores logísticos, administraciones de condominios y centros educativos con documentación formal y seguimiento continuo.
+            Respaldamos proyectos de construcción, operaciones logísticas, condominios y centros educativos con seguimiento técnico y documentación formal.
           </p>
         </div>
 
@@ -230,21 +226,21 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 4. SOLUCIONES POR SECTOR (B2B Y RESIDENCIAL) -->
+    <!-- 4. SERVICIOS POR SECTOR -->
     <section class="bg-surface py-16 sm:py-24 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div class="max-w-2xl">
-            <div class="eyebrow mb-2">Especialidades técnicas</div>
+            <div class="eyebrow mb-2">Nuestros servicios</div>
             <h2 class="heading-section text-brand-ink">
-              Soluciones adaptadas a cada entorno operativo
+              Protección a la medida de cada propiedad y sector
             </h2>
             <p class="text-[15px] sm:text-base text-brand-slate mt-3 leading-relaxed">
-              Desde cimentaciones en obra negra y carga marítima de exportación hasta oficinas, colegios y residencias que exigen tratamientos seguros e inodoros.
+              Atendemos desde cimentaciones en obra negra y despachos marítimos de exportación hasta oficinas, colegios y viviendas que buscan tratamientos seguros y sin olor.
             </p>
           </div>
           <a href="/servicios" class="btn-secondary shrink-0 self-start md:self-auto">
-            <span>Explorar todos los servicios</span>
+            <span>Ver todos los servicios</span>
             ${icon('arrowRight', 'w-4 h-4')}
           </a>
         </div>
@@ -252,19 +248,36 @@ export function renderHomePage() {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           ${servicesHtml}
         </div>
+
+        <!-- Acceso directo a nuestra guía principal de obra y maderas -->
+        <div class="mt-8 surface-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="min-w-0 max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal mb-1.5">Guía recomendada para constructoras y propietarios</p>
+            <h3 class="heading-card text-brand-ink">
+              Prevención en cimientos, zapatas y estructuras contra termitas y carcoma
+            </h3>
+            <p class="text-sm text-brand-slate mt-1.5 leading-relaxed">
+              Explicamos cómo diferenciar cada plaga, qué buenas prácticas funcionan en República Dominicana y qué sistemas modernos (como tuberías de recarga y estaciones de monitoreo) facilitan el mantenimiento futuro sin romper pisos.
+            </p>
+          </div>
+          <a href="/blog/tratamiento-zapatas-termitas" class="btn-secondary shrink-0 self-start lg:self-auto">
+            <span>Leer guía completa</span>
+            ${icon('arrowRight', 'w-4 h-4')}
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 5. METODOLOGÍA EN 4 FASES -->
+    <!-- 5. CÓMO TRABAJAMOS -->
     <section class="bg-white py-16 sm:py-24 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
           <div class="eyebrow mb-2">Cómo trabajamos</div>
           <h2 class="heading-section text-brand-ink">
-            Proceso técnico ordenado de principio a fin
+            Cuatro pasos claros desde la inspección hasta la garantía
           </h2>
           <p class="text-[15px] sm:text-base text-brand-slate mt-3 leading-relaxed">
-            Cada intervención sigue criterios técnicos claros, dosificaciones registradas y respaldo documental verificable.
+            Sin improvisaciones: evaluamos el espacio, acordamos un plan transparente, aplicamos con cuidado y le entregamos su respaldo por escrito.
           </p>
         </div>
 
@@ -274,7 +287,7 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 6. PORTAL DE VERIFICACIÓN DE GARANTÍAS (DISCRETO Y PRIVADO) -->
+    <!-- 6. VERIFICACIÓN DE GARANTÍAS -->
     <section class="bg-surface py-14 sm:py-16 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-6 sm:p-8 lg:p-10">
@@ -282,13 +295,13 @@ export function renderHomePage() {
             <div class="lg:col-span-7 min-w-0">
               <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-eco mb-2">
                 ${icon('shieldCheck', 'w-4 h-4')}
-                <span>Trazabilidad documental</span>
+                <span>Respaldo documental</span>
               </div>
               <h2 class="heading-section text-brand-ink">
-                Verificación oficial de certificados y garantías
+                Verifique su certificado de garantía
               </h2>
               <p class="text-[15px] text-brand-slate mt-2.5 leading-relaxed">
-                Cada tratamiento de zapatas, fumigación NIMF-15 o plan MIP cuenta con un folio único verificable ante fiduciarias, bancos, aduanas y auditores de calidad, protegiendo la confidencialidad de nuestros clientes conforme a la Ley 172-13.
+                Cada tratamiento de zapatas, fumigación NIMF-15 o plan MIP lleva un folio único para respaldar desembolsos fiduciarios, auditorías o ventas de inmuebles, cuidando siempre la privacidad de sus datos conforme a la Ley 172-13.
               </p>
             </div>
 
@@ -301,7 +314,7 @@ export function renderHomePage() {
                 </button>
               </form>
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-brand-muted">
-                <span>¿Desea conocer el formato que entregamos?</span>
+                <span>¿Quiere ver cómo entregamos nuestros certificados?</span>
                 <a href="/certificados?muestra=1" class="font-semibold text-brand-teal hover:underline">
                   Ver certificado de muestra
                 </a>
@@ -312,14 +325,14 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 7. PREGUNTAS FRECUENTES (SINCRONIZADAS CON SCHEMA FAQPage) -->
+    <!-- 7. PREGUNTAS FRECUENTES -->
     <section class="bg-white py-16 sm:py-24 border-b border-slate-200/80" id="preguntas-frecuentes">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <div class="eyebrow mb-2">Resolvemos sus dudas</div>
+          <div class="eyebrow mb-2">Dudas comunes</div>
           <h2 class="heading-section text-brand-ink">Preguntas frecuentes</h2>
           <p class="text-[15px] text-brand-slate mt-2.5 leading-relaxed">
-            Información práctica sobre garantías en obra civil, seguridad de las formulaciones, cumplimiento fiscal y coordinación operativa.
+            Respuestas directas sobre tratamientos en obra, seguridad para personas y mascotas, diferencia entre termita y carcoma y facturación formal.
           </p>
         </div>
 
@@ -329,20 +342,20 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 8. BLOQUE FINAL DE CONTACTO FLUIDO (CERO RECORTE EN MÓVIL) -->
+    <!-- 8. BLOQUE FINAL DE CONTACTO -->
     <section class="bg-surface py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="arch-dark-band rounded-2xl px-6 py-10 sm:p-12 lg:p-16 text-white border border-slate-800">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 min-w-0">
               <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-3">
-                Atención en todo el territorio nacional
+                Atención en Santo Domingo y todo el país
               </p>
               <h2 class="heading-section !text-white">
-                ¿Necesita una inspección técnica o propuesta formal para su proyecto?
+                ¿Tiene una obra en marcha o necesita controlar una plaga en su negocio u hogar?
               </h2>
               <p class="text-slate-300 text-[15px] sm:text-base mt-3 leading-relaxed max-w-2xl">
-                Nuestro equipo evalúa su obra, instalación industrial o residencia y entrega una propuesta técnica clara con comprobante fiscal electrónico (e-CF).
+                Coordine una inspección técnica con nuestro equipo y reciba una propuesta clara con comprobante fiscal electrónico (e-CF).
               </p>
             </div>
 
@@ -376,9 +389,9 @@ export function renderHomePage() {
   };
 
   return renderLayout({
-    title: 'AS Servicios | Control de plagas certificado y protección anti-termitas en RD',
+    title: 'AS-Teje Servicios | Control de plagas certificado y protección anti-termitas en RD',
     description:
-      'Especialistas en República Dominicana en tratamiento preventivo contra termitas y comején en zapatas (garantía escrita 5 a 15 años), fumigación portuaria NIMF-15 y Manejo Integrado de Plagas comercial y residencial.',
+      'En AS-Teje Servicios protegemos obras en construcción, puertos, industrias y hogares en República Dominicana: barrera pre-vaciado en zapatas (5 a 15 años), curado de carcoma, NIMF-15 y MIP.',
     canonicalPath: '/',
     activePage: 'home',
     schemaGraph: [buildBusinessSchema(), faqSchema],

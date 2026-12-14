@@ -28,7 +28,7 @@
     vencimientoGarantia: '15 de enero de 2036',
     tecnicoResponsable: 'Dirección Técnica Fitosanitaria · AS-Teje Servicios SRL',
     observaciones:
-      'Ejemplo ilustrativo del formato oficial emitido por AS Servicios para auditorías fiduciarias, bancarias y técnicas. Los certificados reales se validan únicamente por folio exacto.'
+      'Ejemplo ilustrativo del formato oficial emitido por AS-Teje Servicios para auditorías fiduciarias, bancarias y técnicas. Los certificados reales se validan únicamente por folio exacto.'
   };
 
   function escapeHtml(value) {
@@ -63,7 +63,7 @@
         <div class="bg-brand-deep text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800">
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-sky-300">Certificado oficial de servicio y garantía</p>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">AS Servicios · AS-Teje Servicios SRL</h2>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">AS-Teje Servicios SRL</h2>
             <p class="text-xs text-slate-300 mt-1">RNC 1-32-47891-3 · Licencia MSP #084 · Facturador Electrónico DGII (e-CF)</p>
           </div>
           <div class="sm:text-right">
@@ -156,7 +156,7 @@
 
     const safeFolio = escapeHtml(folio);
     const waUrl = `https://wa.me/18092323518?text=${encodeURIComponent(
-      `Hola AS Servicios, solicito confirmación oficial de vigencia y autenticidad del certificado con folio: ${folio}`
+      `Hola AS-Teje Servicios, solicito confirmación oficial de vigencia y autenticidad del certificado con folio: ${folio}`
     )}`;
     const mailUrl = `mailto:contacto@astejeservicios.com?subject=${encodeURIComponent(
       `Verificación oficial de certificado — Folio ${folio}`

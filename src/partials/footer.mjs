@@ -6,7 +6,7 @@ export function renderFooter(basePrefix = '') {
   const u = makeUrlHelper(basePrefix);
 
   const waGeneral = whatsappLink(
-    'Hola AS Servicios, deseo información o cotización sobre sus servicios de control de plagas.'
+    'Hola AS-Teje Servicios, deseo información o cotización sobre sus servicios de control de plagas.'
   );
 
   const navLinks = [
@@ -30,7 +30,7 @@ export function renderFooter(basePrefix = '') {
               <source srcset="${u.asset('imgs/logo-as-servicios-blanco.webp')}" type="image/webp">
               <img src="${u.asset('imgs/logo-as-servicios-blanco.png')}" alt="Logotipo de ${SITE.brandName}" width="360" height="216" class="h-9 w-auto object-contain" loading="lazy" decoding="async">
             </picture>
-            <span class="font-display font-bold text-lg tracking-tight text-white">AS Servicios</span>
+            <span class="font-display font-bold text-lg tracking-tight text-white">AS-Teje Servicios</span>
           </a>
 
           <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
@@ -50,7 +50,7 @@ export function renderFooter(basePrefix = '') {
           </div>
 
           <div class="flex items-center gap-2.5 pt-2">
-            <a href="${waGeneral}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-emerald-500 hover:text-emerald-300 text-slate-300 flex items-center justify-center transition-colors" aria-label="WhatsApp oficial de AS Servicios">
+            <a href="${waGeneral}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-emerald-500 hover:text-emerald-300 text-slate-300 flex items-center justify-center transition-colors" aria-label="WhatsApp oficial de AS-Teje Servicios">
               ${socialIcon('whatsapp', 'w-4 h-4')}
             </a>
             <a href="${SITE.social.instagram}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-sky-400 hover:text-white text-slate-300 flex items-center justify-center transition-colors" aria-label="Instagram ${SITE.social.instagramHandle}">
@@ -78,7 +78,7 @@ export function renderFooter(basePrefix = '') {
             <li><a href="${u.page('/servicios#portuario')}" class="text-slate-300 hover:text-white transition-colors">Fumigación portuaria NIMF-15</a></li>
             <li><a href="${u.page('/servicios#industrial')}" class="text-slate-300 hover:text-white transition-colors">Manejo Integrado de Plagas (MIP)</a></li>
             <li><a href="${u.page('/servicios#corporativo-residencial')}" class="text-slate-300 hover:text-white transition-colors">Control corporativo y residencial</a></li>
-            <li><a href="${u.page('/blog/tratamiento-zapatas-termitas')}" class="text-slate-300 hover:text-white transition-colors">Guía técnica anti-termitas</a></li>
+            <li><a href="${u.page('/blog/tratamiento-zapatas-termitas')}" class="text-slate-300 hover:text-white transition-colors">Guía: zapatas, carcoma y termitas</a></li>
           </ul>
         </div>
 
@@ -118,7 +118,7 @@ export function renderFooter(basePrefix = '') {
       <!-- Barra legal inferior (alto contraste legible) -->
       <div class="pt-8 pb-8 sm:pb-0 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-300">
         <p class="text-center md:text-left">
-          &copy; ${SITE.copyrightYear} ${SITE.brandName} (${SITE.legalName}) · RNC ${SITE.rnc}. Todos los derechos reservados.
+          &copy; ${SITE.copyrightYear} ${SITE.legalName} · RNC ${SITE.rnc}. Todos los derechos reservados.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="${u.page('/privacidad')}" class="hover:text-white transition-colors underline-offset-4 hover:underline">Política de privacidad</a>

@@ -4,7 +4,7 @@ import { renderLayout, buildBusinessSchema, buildBreadcrumbSchema } from '../lay
 
 export function renderProductosPage() {
   const waBulk = whatsappLink(
-    'Hola AS Servicios, deseo solicitar cotización corporativa / por volumen de equipos o insumos de bioseguridad.'
+    'Hola AS-Teje Servicios, deseo cotizar un pedido por volumen de equipos o insumos de bioseguridad.'
   );
 
   const cardsHtml = PRODUCTS.map(
@@ -46,7 +46,6 @@ export function renderProductosPage() {
   ).join('');
 
   const content = `
-    <!-- Encabezado -->
     <section class="bg-surface border-b border-slate-200/80 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Ruta de navegación" class="text-xs text-brand-muted mb-4">
@@ -56,16 +55,15 @@ export function renderProductosPage() {
         </nav>
 
         <div class="max-w-3xl">
-          <div class="eyebrow mb-3">Suministros profesionales · Facturación e-CF</div>
-          <h1 class="heading-page text-brand-ink">Equipos e insumos de control de plagas y EPP</h1>
+          <div class="eyebrow mb-3">Equipos y suministros · Facturación e-CF</div>
+          <h1 class="heading-page text-brand-ink">Equipos de fumigación, estaciones cebaderas y protección personal</h1>
           <p class="lead-copy mt-4">
-            Suministramos equipamiento industrial, estaciones de monitoreo y elementos de protección personal probados en nuestras propias operaciones, con entrega coordinada en Santo Domingo y envíos a todo el país.
+            Ofrecemos únicamente maquinaria, cajas portacebo y equipos de protección que usamos y probamos a diario en nuestras propias operaciones, con entrega en Santo Domingo y envíos a todo el país.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Catálogo -->
     <section class="bg-white py-14 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -74,7 +72,6 @@ export function renderProductosPage() {
       </div>
     </section>
 
-    <!-- Garantías de suministro -->
     <section class="bg-surface py-14 sm:py-16 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -83,8 +80,8 @@ export function renderProductosPage() {
               ${icon('truck', 'w-5 h-5')}
             </div>
             <div>
-              <h2 class="font-display font-bold text-base text-brand-ink">Entrega a nivel nacional</h2>
-              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Despacho coordinado en el Gran Santo Domingo y envíos seguros hacia el interior.</p>
+              <h2 class="font-display font-bold text-base text-brand-ink">Despacho en todo el país</h2>
+              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Coordinamos entregas en el Gran Santo Domingo y envíos hacia el interior.</p>
             </div>
           </div>
 
@@ -93,8 +90,8 @@ export function renderProductosPage() {
               ${icon('shieldCheck', 'w-5 h-5')}
             </div>
             <div>
-              <h2 class="font-display font-bold text-base text-brand-ink">Calidad probada en campo</h2>
-              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Equipos seleccionados por su durabilidad y compatibilidad con auditorías BPM.</p>
+              <h2 class="font-display font-bold text-base text-brand-ink">Probados en campo</h2>
+              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Equipos escogidos por su resistencia y utilidad real en auditorías BPM.</p>
             </div>
           </div>
 
@@ -103,22 +100,21 @@ export function renderProductosPage() {
               ${icon('receipt', 'w-5 h-5')}
             </div>
             <div>
-              <h2 class="font-display font-bold text-base text-brand-ink">Facturación formal e-CF</h2>
-              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Comprobantes fiscales electrónicos válidos ante la DGII y cotizaciones por volumen.</p>
+              <h2 class="font-display font-bold text-base text-brand-ink">Factura electrónica e-CF</h2>
+              <p class="text-sm text-brand-slate mt-1 leading-relaxed">Comprobantes con crédito fiscal válidos ante la DGII y precios por volumen.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA mayorista -->
     <section class="bg-white py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="arch-dark-band rounded-2xl px-6 py-10 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl min-w-0">
-            <h2 class="heading-section !text-white">¿Requiere un pedido por volumen o compra institucional?</h2>
+            <h2 class="heading-section !text-white">¿Necesita cotizar un pedido por volumen o compra institucional?</h2>
             <p class="text-slate-300 text-[15px] mt-2.5 leading-relaxed">
-              Preparamos propuestas corporativas para constructoras, condominios, zonas francas e instituciones públicas (RNP activo).
+              Preparamos cotizaciones formales para constructoras, condominios, zonas francas e instituciones públicas (RNP activo).
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -137,9 +133,9 @@ export function renderProductosPage() {
   `;
 
   return renderLayout({
-    title: 'Equipos, estaciones cebaderas y suministros EPP | AS Servicios',
+    title: 'Equipos de fumigación, estaciones cebaderas y EPP | AS-Teje Servicios',
     description:
-      'Catálogo de equipos de fumigación ULV, fumigadoras estacionarias, estaciones cebaderas inviolables y EPP certificado con facturación electrónica DGII en RD.',
+      'Venta de nebulizadores ULV, fumigadoras estacionarias, estaciones cebaderas inviolables y equipos EPP con facturación electrónica DGII en República Dominicana.',
     canonicalPath: '/productos',
     activePage: 'productos',
     schemaGraph: [

@@ -1,4 +1,4 @@
-// Comportamiento global accesible para AS Servicios (sin JS inline, compatible con CSP estricta)
+// Comportamiento global accesible para AS-Teje Servicios (sin JS inline, compatible con CSP estricta)
 
 (function () {
   'use strict';

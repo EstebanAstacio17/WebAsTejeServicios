@@ -4,7 +4,7 @@ import { renderLayout, buildBusinessSchema, buildBreadcrumbSchema } from '../lay
 
 export function renderServiciosPage() {
   const waConsult = whatsappLink(
-    'Hola AS Servicios, deseo coordinar una inspección técnica y recibir una propuesta formal.'
+    'Hola AS-Teje Servicios, deseo coordinar una inspección técnica y recibir una propuesta formal.'
   );
 
   const jumpLinks = SERVICES.map(
@@ -27,12 +27,22 @@ export function renderServiciosPage() {
             <p class="text-[15px] sm:text-base text-brand-slate leading-relaxed mb-6">${svc.fullDesc}</p>
 
             <div class="text-sm text-brand-muted">
-              <span class="font-semibold text-brand-ink">Dirigido a:</span> ${svc.audience}.
+              <span class="font-semibold text-brand-ink">Pensado para:</span> ${svc.audience}.
             </div>
+            ${
+              svc.id === 'construccion'
+                ? `<div class="mt-4">
+                    <a href="/blog/tratamiento-zapatas-termitas" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal hover:text-brand-teal-hover underline underline-offset-4">
+                      <span>Leer nuestra guía sobre cimientos, zapatas, carcoma y sistemas modernos</span>
+                      ${icon('arrowRight', 'w-4 h-4')}
+                    </a>
+                  </div>`
+                : ''
+            }
           </div>
 
           <div class="lg:col-span-5 bg-surface rounded-xl border border-slate-200/80 p-6 min-w-0">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-brand-navy mb-4">Alcance técnico incluido</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-brand-navy mb-4">Qué incluye este servicio</h3>
             <ul class="space-y-3 text-sm text-slate-700 mb-6">
               ${svc.bullets
                 .map(
@@ -63,7 +73,6 @@ export function renderServiciosPage() {
   ).join('');
 
   const content = `
-    <!-- Encabezado de Servicios -->
     <section class="bg-surface border-b border-slate-200/80 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Ruta de navegación" class="text-xs text-brand-muted mb-4">
@@ -73,12 +82,12 @@ export function renderServiciosPage() {
         </nav>
 
         <div class="max-w-3xl">
-          <div class="eyebrow mb-3">Portafolio técnico · Empresas y hogares</div>
+          <div class="eyebrow mb-3">Servicios · Empresas, obras y hogares</div>
           <h1 class="heading-page text-brand-ink">
-            Servicios especializados de control de plagas y bioseguridad
+            Control de plagas, prevención en obras y fumigación portuaria
           </h1>
           <p class="lead-copy mt-4">
-            Intervenciones preventivas y correctivas ejecutadas por personal capacitado bajo licencia MSP #084, con formulaciones autorizadas, trazabilidad documental y facturación electrónica DGII.
+            Cada espacio presenta riesgos distintos. Trabajamos bajo Licencia MSP #084 con formulaciones registradas, personal capacitado y facturación electrónica DGII para darle resultados seguros y comprobables.
           </p>
         </div>
 
@@ -88,21 +97,19 @@ export function renderServiciosPage() {
       </div>
     </section>
 
-    <!-- Detalle por vertical -->
     <section class="bg-white py-14 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         ${serviceBlocks}
       </div>
     </section>
 
-    <!-- Metodología de ejecución -->
     <section class="bg-surface py-16 sm:py-20 border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <div class="eyebrow mb-2">Estándar de ejecución</div>
-          <h2 class="heading-section text-brand-ink">Protocolo operativo en 4 fases</h2>
+          <div class="eyebrow mb-2">Nuestra forma de trabajar</div>
+          <h2 class="heading-section text-brand-ink">Cuatro pasos ordenados en cada proyecto</h2>
           <p class="text-[15px] text-brand-slate mt-2.5 leading-relaxed">
-            Cada servicio se planifica y documenta para cumplir requisitos de constructoras, auditores sanitarios y clientes residenciales exigentes.
+            Planificamos cada visita con claridad para cuidar a su personal o familia y dejar toda la documentación lista desde el primer día.
           </p>
         </div>
 
@@ -116,8 +123,8 @@ export function renderServiciosPage() {
               ${icon('shieldCheck', 'w-5 h-5')}
             </div>
             <div>
-              <p class="font-display font-bold text-base text-brand-ink">¿Ya cuenta con un certificado emitido por AS Servicios?</p>
-              <p class="text-sm text-brand-slate mt-0.5">Consulte o verifique el folio de su póliza de garantía directamente en nuestra sección oficial.</p>
+              <p class="font-display font-bold text-base text-brand-ink">¿Ya cuenta con un certificado emitido por nosotros?</p>
+              <p class="text-sm text-brand-slate mt-0.5">Puede consultar o solicitar confirmación oficial de su folio en nuestra sección de garantías.</p>
             </div>
           </div>
           <a href="/certificados" class="btn-secondary shrink-0">
@@ -128,14 +135,13 @@ export function renderServiciosPage() {
       </div>
     </section>
 
-    <!-- CTA final -->
     <section class="bg-white py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="arch-dark-band rounded-2xl px-6 py-10 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl min-w-0">
-            <h2 class="heading-section !text-white">¿Requiere una inspección in situ o propuesta formal?</h2>
+            <h2 class="heading-section !text-white">¿Quiere coordinar una visita técnica o recibir una propuesta formal?</h2>
             <p class="text-slate-300 text-[15px] mt-2.5 leading-relaxed">
-              Coordinamos una evaluación técnica en sus instalaciones u obra para definir el protocolo adecuado y emitir cotización formal con crédito fiscal e-CF.
+              Evaluamos su obra, almacén, negocio o residencia y le enviamos el plan de trabajo y presupuesto con comprobante fiscal electrónico (e-CF).
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -160,7 +166,7 @@ export function renderServiciosPage() {
     areaServed: 'República Dominicana',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servicios de AS Servicios',
+      name: 'Servicios de AS-Teje Servicios',
       itemListElement: SERVICES.map((s) => ({
         '@type': 'Offer',
         itemOffered: {
@@ -173,9 +179,9 @@ export function renderServiciosPage() {
   };
 
   return renderLayout({
-    title: 'Servicios de control de plagas, zapatas anti-termitas y NIMF-15 | AS Servicios',
+    title: 'Servicios de control de plagas, zapatas anti-termitas y NIMF-15 | AS-Teje Servicios',
     description:
-      'Barrera química pre-vaciado en zapatas (garantía 5 a 15 años), fumigación portuaria NIMF-15, Manejo Integrado de Plagas (MIP) y control corporativo y residencial en RD.',
+      'Tratamiento preventivo en zapatas contra termitas y comején (5 a 15 años de garantía), curado de carcoma, fumigación portuaria NIMF-15 y MIP comercial y residencial en RD.',
     canonicalPath: '/servicios',
     activePage: 'servicios',
     schemaGraph: [

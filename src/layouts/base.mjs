@@ -15,8 +15,8 @@ export function buildBusinessSchema() {
   return {
     '@type': 'HomeAndConstructionBusiness',
     '@id': `${SITE.domain}/#business`,
-    name: `${SITE.brandName} (${SITE.legalName})`,
-    alternateName: [SITE.brandName, SITE.legalName],
+    name: SITE.legalName,
+    alternateName: [SITE.brandName, 'AS Servicios'],
     description:
       'Empresa dominicana especializada en tratamiento preventivo contra termitas y comején en zapatas con garantía escrita de 5 a 15 años, fumigación portuaria NIMF-15 y Manejo Integrado de Plagas (MIP) comercial y residencial.',
     url: SITE.domain,
@@ -136,7 +136,7 @@ export function renderLayout({
   <title>${escapeAttr(title)}</title>
   <meta name="description" content="${escapeAttr(description)}">
   <meta name="robots" content="${robotsContent}">
-  <meta name="author" content="${SITE.brandName} (${SITE.legalName})">
+  <meta name="author" content="${SITE.legalName}">
   <meta name="geo.region" content="DO-01">
   <meta name="geo.placename" content="Santo Domingo, República Dominicana">
   <meta name="geo.position" content="18.50854;-69.97232">

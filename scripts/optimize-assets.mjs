@@ -114,7 +114,7 @@ async function buildOgCover(logoWhitePath, outPath) {
     <rect x="88" y="88" width="120" height="4" rx="2" fill="url(#accent)"/>
     <!-- Kicker -->
     <text x="88" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#7DD3FC" letter-spacing="3">
-      AS SERVICIOS · REPÚBLICA DOMINICANA
+      AS-TEJE SERVICIOS · REPÚBLICA DOMINICANA
     </text>
     <!-- Titular principal -->
     <text x="88" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">

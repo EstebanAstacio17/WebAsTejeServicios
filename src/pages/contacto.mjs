@@ -4,11 +4,10 @@ import { renderLayout, buildBusinessSchema, buildBreadcrumbSchema } from '../lay
 
 export function renderContactoPage() {
   const waDirect = whatsappLink(
-    'Hola AS Servicios, deseo solicitar una inspección técnica o cotización.'
+    'Hola AS-Teje Servicios, deseo solicitar una inspección técnica o cotización.'
   );
 
   const content = `
-    <!-- Encabezado -->
     <section class="bg-surface border-b border-slate-200/80 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Ruta de navegación" class="text-xs text-brand-muted mb-4">
@@ -18,36 +17,33 @@ export function renderContactoPage() {
         </nav>
 
         <div class="max-w-3xl">
-          <div class="eyebrow mb-3">Atención técnica y comercial · Respuesta &lt; 24 h</div>
-          <h1 class="heading-page text-brand-ink">Contacto y coordinación de inspecciones</h1>
+          <div class="eyebrow mb-3">Contacto directo · Respondemos en menos de 24 h</div>
+          <h1 class="heading-page text-brand-ink">Hablemos sobre su obra, empresa u hogar</h1>
           <p class="lead-copy mt-4">
-            Complete el formulario para solicitar una propuesta formal con crédito fiscal e-CF o comuníquese directamente por teléfono o WhatsApp con nuestro equipo.
+            Llene el formulario para pedir una visita técnica o propuesta formal con e-CF, o escríbanos directo por teléfono o WhatsApp.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Formulario + Canales directos -->
     <section class="bg-white py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Columna izquierda: Formulario -->
           <div class="lg:col-span-7 surface-card p-6 sm:p-10 min-w-0">
-            <h2 class="heading-section text-brand-ink">Solicitar asesoría o visita técnica</h2>
+            <h2 class="heading-section text-brand-ink">Solicitar inspección o cotización</h2>
             <p class="text-sm text-brand-slate mt-1.5 mb-6">
-              Los campos marcados con <span class="text-brand-navy font-semibold">*</span> son obligatorios.
+              Los campos con <span class="text-brand-navy font-semibold">*</span> son necesarios para poder contactarle.
             </p>
 
-            <!-- Banner dinámico si el usuario llega desde el Cotizador -->
             <div id="cotizador-prefill-notice" class="hidden mb-6 p-4 rounded-xl bg-brand-teal-soft border border-cyan-900/15 text-sm text-brand-ink flex items-start justify-between gap-3">
               <div class="flex items-start gap-2.5 min-w-0">
                 <span class="text-brand-teal shrink-0 mt-0.5">${icon('checkCircle', 'w-4 h-4')}</span>
-                <span id="cotizador-prefill-text">Hemos cargado automáticamente los datos de su estimación del cotizador.</span>
+                <span id="cotizador-prefill-text">Cargamos los datos de su estimado del cotizador.</span>
               </div>
             </div>
 
             <form id="contacto-form" action="${SITE.formspreeAction}" method="POST" class="space-y-5" novalidate>
-              <input type="hidden" name="_subject" value="Nueva solicitud web — AS Servicios">
+              <input type="hidden" name="_subject" value="Nueva solicitud web — AS-Teje Servicios">
               <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -57,7 +53,7 @@ export function renderContactoPage() {
                 </div>
                 <div>
                   <label for="empresa" class="block text-sm font-semibold text-brand-ink mb-1.5">Empresa, proyecto o condominio</label>
-                  <input type="text" id="empresa" name="Empresa/Institución" autocomplete="organization" placeholder="Opcional para clientes residenciales" class="input-field">
+                  <input type="text" id="empresa" name="Empresa/Institución" autocomplete="organization" placeholder="Opcional para viviendas" class="input-field">
                 </div>
               </div>
 
@@ -74,15 +70,15 @@ export function renderContactoPage() {
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="servicio-interes" class="block text-sm font-semibold text-brand-ink mb-1.5">Servicio de interés *</label>
+                  <label for="servicio-interes" class="block text-sm font-semibold text-brand-ink mb-1.5">Servicio que necesita *</label>
                   <div class="relative">
                     <select id="servicio-interes" name="Servicio de Interés" required class="input-field appearance-none pr-10">
                       <option value="">Seleccione una opción</option>
-                      <option value="Protección Anti-Termitas Zapatas">Barrera anti-termitas en zapatas (5 a 15 años)</option>
+                      <option value="Protección Anti-Termitas Zapatas">Tratamiento anti-termitas en zapatas y maderas (5 a 15 años)</option>
                       <option value="Fumigación Marítima NIMF-15">Fumigación portuaria NIMF-15 y desgasificación</option>
                       <option value="Manejo Integrado de Plagas MIP">Manejo Integrado de Plagas (MIP / BPM / HACCP)</option>
                       <option value="Control de Plagas Comerciales y Residenciales">Control de plagas comercial o residencial</option>
-                      <option value="Venta de Insumos y Equipos">Equipos e insumos profesionales (EPP / estaciones)</option>
+                      <option value="Venta de Insumos y Equipos">Equipos e insumos (EPP, estaciones, nebulizadores)</option>
                       <option value="Asesoría o Verificación Técnica">Asesoría técnica o verificación de garantía</option>
                       <option value="Otro">Otro requerimiento</option>
                     </select>
@@ -93,20 +89,20 @@ export function renderContactoPage() {
                 </div>
 
                 <div>
-                  <label for="ubicacion" class="block text-sm font-semibold text-brand-ink mb-1.5">Ubicación de la obra o inmueble</label>
-                  <input type="text" id="ubicacion" name="Ubicación del Proyecto" placeholder="Ciudad, sector o terminal portuaria" class="input-field">
+                  <label for="ubicacion" class="block text-sm font-semibold text-brand-ink mb-1.5">Ubicación de la propiedad u obra</label>
+                  <input type="text" id="ubicacion" name="Ubicación del Proyecto" placeholder="Ciudad, sector o puerto" class="input-field">
                 </div>
               </div>
 
               <div>
-                <label for="mensaje" class="block text-sm font-semibold text-brand-ink mb-1.5">Detalles de su necesidad *</label>
+                <label for="mensaje" class="block text-sm font-semibold text-brand-ink mb-1.5">Cuéntenos brevemente su caso *</label>
                 <textarea id="mensaje" name="Mensaje/Problema" rows="4" required placeholder="Indique área aproximada (m²), tipo de plaga, etapa de construcción o fecha estimada..." class="input-field"></textarea>
               </div>
 
               <div class="flex items-start gap-3 pt-1">
-                <input type="checkbox" id="privacidad" name="Acepta Política de Privacidad" value="Sí (versión 2026)" required class="mt-1 w-4 h-4 rounded border-slate-300 text-brand-navy focus:ring-brand-teal shrink-0">
+                <input type="checkbox" id="privacidad" name="Acepta Privacidad y Términos" value="Sí (versión 2026)" required class="mt-1 w-4 h-4 rounded border-slate-300 text-brand-navy focus:ring-brand-teal shrink-0">
                 <label for="privacidad" class="text-xs sm:text-sm text-brand-slate leading-relaxed">
-                  He leído y acepto la <a href="/privacidad" class="font-semibold text-brand-navy underline underline-offset-2 hover:text-brand-teal">Política de Privacidad</a> (Ley 172-13) para el tratamiento de mis datos de contacto.
+                  He leído y acepto la <a href="/privacidad" class="font-semibold text-brand-navy underline underline-offset-2 hover:text-brand-teal">Política de Privacidad</a> (Ley 172-13) y los <a href="/terminos" class="font-semibold text-brand-navy underline underline-offset-2 hover:text-brand-teal">Términos de Servicio</a>.
                 </label>
               </div>
 
@@ -120,11 +116,10 @@ export function renderContactoPage() {
 
             <div class="mt-6 pt-5 border-t border-slate-100 flex items-start gap-2.5 text-xs text-brand-muted">
               <span class="text-brand-teal shrink-0 mt-0.5">${icon('lock', 'w-4 h-4')}</span>
-              <span>Sus datos se utilizan exclusivamente para elaborar su cotización y coordinar la atención técnica solicitada.</span>
+              <span>Manejamos su consulta con total discreción: sus datos se usan solo para preparar su cotización y coordinar la atención solicitada.</span>
             </div>
           </div>
 
-          <!-- Columna derecha: Canales directos y mapa -->
           <div class="lg:col-span-5 space-y-6 min-w-0">
             <div class="arch-dark-band text-white rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6">
               <div class="pb-5 border-b border-slate-800">
@@ -178,7 +173,7 @@ export function renderContactoPage() {
                   <span class="font-semibold text-white text-right">${SITE.hours.saturdayTime}</span>
                 </div>
                 <div class="flex justify-between gap-3 text-slate-300 pt-1">
-                  <span>Operaciones portuarias y obra</span>
+                  <span>Obras y puertos</span>
                   <span class="font-semibold text-sky-300 text-right">24/7 programado</span>
                 </div>
               </div>
@@ -195,12 +190,11 @@ export function renderContactoPage() {
               </div>
             </div>
 
-            <!-- Mapa con título accesible -->
             <div class="surface-card overflow-hidden">
               <div class="h-56 bg-slate-100">
                 <iframe
                   src="${SITE.mapsEmbed}"
-                  title="Ubicación de AS Servicios en Autopista Duarte Km. 13, Los Peralejos, Santo Domingo"
+                  title="Ubicación de AS-Teje Servicios en Autopista Duarte Km. 13, Los Peralejos, Santo Domingo"
                   width="600"
                   height="224"
                   class="w-full h-full border-0"
@@ -224,9 +218,9 @@ export function renderContactoPage() {
   `;
 
   return renderLayout({
-    title: 'Contacto y solicitud de inspección técnica | AS Servicios',
+    title: 'Contacto y solicitud de inspección técnica | AS-Teje Servicios',
     description:
-      'Comuníquese con AS Servicios al (809) 232-3518 o solicite una inspección técnica y cotización formal en Santo Domingo y toda República Dominicana.',
+      'Comuníquese con AS-Teje Servicios al (809) 232-3518 o solicite una visita técnica y propuesta formal en Santo Domingo y toda República Dominicana.',
     canonicalPath: '/contacto',
     activePage: 'contacto',
     scripts: ['/js/contacto.js'],

@@ -151,7 +151,7 @@
     const nombreVal = document.getElementById('nombre').value.trim();
     const servicioVal = servicioSelect.value;
     const waFollowUp = `https://wa.me/18092323518?text=${encodeURIComponent(
-      `Hola AS Servicios, acabo de enviar una solicitud en el sitio web a nombre de ${nombreVal} para: ${servicioVal}.`
+      `Hola AS-Teje Servicios, acabo de enviar una solicitud en el sitio web a nombre de ${nombreVal} para: ${servicioVal}.`
     )}`;
 
     try {
