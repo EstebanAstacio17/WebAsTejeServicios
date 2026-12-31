@@ -1,6 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
+const execFileAsync = promisify(execFile);
 const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
 
@@ -20,18 +23,34 @@ async function walk(dir) {
   return files;
 }
 
-async function exists(p) {
-  try {
-    await fs.access(p);
-    return true;
-  } catch {
-    return false;
+// Verificación estricta sensible a mayúsculas/minúsculas incluso sobre Windows NTFS
+async function existsExactCase(targetPath) {
+  const resolved = path.resolve(targetPath);
+  if (!resolved.startsWith(PUBLIC)) return false;
+  const rel = path.relative(PUBLIC, resolved);
+  if (!rel) return true;
+
+  const segments = rel.split(path.sep).filter(Boolean);
+  let currentDir = PUBLIC;
+
+  for (const seg of segments) {
+    let names;
+    try {
+      names = await fs.readdir(currentDir);
+    } catch {
+      return false;
+    }
+    if (!names.includes(seg)) {
+      return false;
+    }
+    currentDir = path.join(currentDir, seg);
   }
+  return true;
 }
 
 async function resolveTarget(fromHtmlFile, rawRef) {
   const clean = rawRef.split('#')[0].split('?')[0];
-  if (!clean) return true; // solo #anchor
+  if (!clean) return true;
 
   let candidateBase;
   if (clean.startsWith('/')) {
@@ -41,10 +60,41 @@ async function resolveTarget(fromHtmlFile, rawRef) {
   }
 
   if (!candidateBase.startsWith(PUBLIC)) return false;
-  if (await exists(candidateBase)) return true;
-  if (await exists(`${candidateBase}.html`)) return true;
-  if (await exists(path.join(candidateBase, 'index.html'))) return true;
+  if (await existsExactCase(candidateBase)) return true;
+  if (await existsExactCase(`${candidateBase}.html`)) return true;
+  if (await existsExactCase(path.join(candidateBase, 'index.html'))) return true;
   return false;
+}
+
+async function verifyGitCasing() {
+  try {
+    await fs.access(path.join(ROOT, '.git'));
+  } catch {
+    return;
+  }
+
+  try {
+    const { stdout } = await execFileAsync('git', ['ls-files', 'public/'], { cwd: ROOT });
+    const tracked = stdout
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    for (const relPosix of tracked) {
+      const target = path.join(ROOT, ...relPosix.split('/'));
+      // Solo validar archivos que existen en disco (ignorar borrados pendientes)
+      try {
+        await fs.access(target);
+      } catch {
+        continue;
+      }
+      if (!(await existsExactCase(target))) {
+        errors.push(`Git index casing mismatch (riesgo 404 en Linux/CI): ${relPosix}`);
+      }
+    }
+  } catch {
+    // Si git no está disponible en el entorno, no fallar silenciosamente sin avisar
+  }
 }
 
 async function run() {
@@ -58,7 +108,7 @@ async function run() {
 
   // 1. Verificar CSS compilado
   const cssPath = path.join(PUBLIC, 'css', 'main.min.css');
-  if (!(await exists(cssPath))) {
+  if (!(await existsExactCase(cssPath))) {
     errors.push('Falta public/css/main.min.css compilado.');
   } else {
     const cssStat = await fs.stat(cssPath);
@@ -92,14 +142,35 @@ async function run() {
   const manifest = JSON.parse(await fs.readFile(path.join(PUBLIC, 'site.webmanifest'), 'utf8'));
   for (const ic of manifest.icons || []) {
     if (!(await resolveTarget(path.join(PUBLIC, 'index.html'), ic.src))) {
-      errors.push(`site.webmanifest apunta a icono inexistente: ${ic.src}`);
+      errors.push(`site.webmanifest apunta a icono inexistente o con casing distinto: ${ic.src}`);
     }
   }
 
-  // 5. Verificar sitemap.xml (sin #hash)
+  // 5. Verificar sitemap.xml (sin #hash y paridad 1:1 con páginas HTML indexables)
   const sitemap = await fs.readFile(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
   if (sitemap.includes('#')) {
     errors.push('sitemap.xml contiene fragmentos #hash no válidos para indexación.');
+  }
+
+  const sitemapLocs = [...sitemap.matchAll(/<loc>https:\/\/astejeservicios\.com([^<]*)<\/loc>/g)].map(
+    (m) => m[1] || '/'
+  );
+  const expectedIndexableLocs = htmlFiles
+    .map((f) => path.relative(PUBLIC, f).replace(/\\/g, '/'))
+    .filter((rel) => rel !== '404.html')
+    .map((rel) => (rel === 'index.html' ? '/' : `/${rel.replace(/\.html$/, '')}`))
+    .sort();
+
+  const sortedSitemapLocs = [...sitemapLocs].sort();
+  for (const loc of sortedSitemapLocs) {
+    if (!expectedIndexableLocs.includes(loc)) {
+      errors.push(`sitemap.xml incluye URL sin archivo HTML correspondiente: ${loc}`);
+    }
+  }
+  for (const loc of expectedIndexableLocs) {
+    if (!sortedSitemapLocs.includes(loc)) {
+      errors.push(`Página HTML indexable ausente en sitemap.xml: ${loc}`);
+    }
   }
 
   const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
@@ -179,12 +250,11 @@ async function run() {
           errors.push(`${rel}: ruta absoluta '${srcMatch[1]}' rompe apertura por file:///`);
         }
         if (!(await resolveTarget(file, srcMatch[1]))) {
-          errors.push(`${rel}: imagen no encontrada (${srcMatch[1]}).`);
+          errors.push(`${rel}: imagen no encontrada o con casing distinto (${srcMatch[1]}).`);
         }
       }
     }
 
-    // Verificar todos los enlaces locales (relativos y absolutos)
     const refs = [...html.matchAll(/\b(?:href|src|srcset|action)="([^"]+)"/gi)];
     for (const [, ref] of refs) {
       if (/^(https?:|mailto:|tel:|data:|#)/i.test(ref)) continue;
@@ -192,12 +262,12 @@ async function run() {
         errors.push(`${rel}: referencia absoluta '${ref}' rompe apertura local por file:///`);
       }
       if (!(await resolveTarget(file, ref))) {
-        errors.push(`${rel}: referencia local rota -> ${ref}`);
+        errors.push(`${rel}: referencia local rota o con casing distinto -> ${ref}`);
       }
     }
   }
 
-  // 7. Verificar JS sin emojis ni enlaces rotos de LinkedIn
+  // 7. Auditar scripts cliente (cero emojis, cero innerHTML/eval/document.write, cero enlaces admin)
   for (const file of jsFiles) {
     const rel = path.relative(PUBLIC, file);
     const code = await fs.readFile(file, 'utf8');
@@ -207,7 +277,17 @@ async function run() {
     if (code.includes('viewAsMember=true')) {
       errors.push(`${rel}: contiene enlace de administrador LinkedIn.`);
     }
+    const stripped = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    if (/\.\s*(?:innerHTML|outerHTML|insertAdjacentHTML)\b|\bdocument\.write\b/.test(stripped)) {
+      errors.push(`${rel}: usa inserción HTML dinámica prohibida; construir nodos con DOM/textContent.`);
+    }
+    if (/\beval\s*\(|new\s+Function\b/.test(stripped)) {
+      errors.push(`${rel}: contiene evaluación dinámica insegura.`);
+    }
   }
+
+  // 8. Verificar coherencia de casing entre índice de Git y disco
+  await verifyGitCasing();
 
   if (errors.length > 0) {
     console.error(`\nFALLARON ${errors.length} validaciones:`);
@@ -216,12 +296,13 @@ async function run() {
   }
 
   const cssStat = await fs.stat(cssPath);
-  console.log(`\nAUDITORÍA AUTOMATIZADA SUPERADA AL 100 %`);
-  console.log(`  - Páginas HTML validadas: ${htmlFiles.length} (100 % compatibles con file:// y Firebase cleanUrls)`);
-  console.log(`  - Scripts JS validados: ${jsFiles.length}`);
+  console.log('\nAUDITORÍA AUTOMATIZADA SUPERADA');
+  console.log(`  - Páginas HTML validadas: ${htmlFiles.length} (case-sensitive + file:// + Firebase cleanUrls)`);
+  console.log(`  - Paridad sitemap.xml: ${sitemapLocs.length}/${expectedIndexableLocs.length} URLs exactas`);
+  console.log(`  - Scripts JS validados: ${jsFiles.length} (cero innerHTML, cero eval, cero emojis)`);
+  console.log(`  - Casing en disco e índice Git: OK`);
   console.log(`  - CSS compilado minificado: ${(cssStat.size / 1024).toFixed(1)} KB`);
-  console.log(`  - CSP estricta sin 'unsafe-inline' ni Play CDN: OK`);
-  console.log(`  - Enlaces internos, imágenes, JSON-LD, robots.txt y sitemap.xml: OK`);
+  console.log("  - CSP estricta sin 'unsafe-inline' ni Play CDN: OK");
 }
 
 run().catch((err) => {

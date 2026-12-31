@@ -1,4 +1,4 @@
-// Formulario de contacto empresarial con pre-llenado desde cotizador, validación amigable y envío AJAX seguro
+// Formulario de contacto empresarial con pre-llenado validado desde cotizador, validación accesible y envío AJAX sin innerHTML
 
 (function () {
   'use strict';
@@ -7,11 +7,16 @@
   if (!form) return;
 
   const submitBtn = document.getElementById('contacto-submit');
+  const submitLabel = document.getElementById('contacto-submit-label');
   const feedbackDiv = document.getElementById('contacto-feedback');
   const servicioSelect = document.getElementById('servicio-interes');
   const mensajeField = document.getElementById('mensaje');
   const prefillNotice = document.getElementById('cotizador-prefill-notice');
   const prefillText = document.getElementById('cotizador-prefill-text');
+
+  function cleanText(value, maxLen) {
+    return String(value || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, maxLen);
+  }
 
   function applyPrefill() {
     const params = new URLSearchParams(window.location.search);
@@ -29,28 +34,37 @@
     if (desde === 'cotizador') {
       try {
         const raw = window.sessionStorage.getItem('as_quote_prefill');
-        if (raw) {
-          const data = JSON.parse(raw);
-          if (data.servicio && servicioSelect) {
-            servicioSelect.value = data.servicio;
-          }
-          if (mensajeField && !mensajeField.value.trim()) {
-            mensajeField.value = [
-              'Solicitud de cotización formal basada en el cotizador en línea:',
-              `- Servicio: ${data.servicioLabel || data.servicio}`,
-              `- Área estimada: ${data.area} m²`,
-              `- Frecuencia: ${data.frecuencia}`,
-              `- Sector / inmueble: ${data.cliente}`,
-              `- Rango preliminar visto en web: ${data.rango}`
-            ].join('\n');
-          }
-          if (prefillNotice && prefillText) {
-            prefillText.textContent = `Cargamos su estimado preliminar (${data.area} m² · ${data.rango}). Complete sus datos para enviar la solicitud formal.`;
-            prefillNotice.classList.remove('hidden');
-          }
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        const area = Number(data?.area);
+        if (!Number.isFinite(area) || area < 50 || area > 50000) return;
+
+        const servicio = cleanText(data.servicio, 120);
+        const servicioLabel = cleanText(data.servicioLabel || servicio, 140);
+        const frecuencia = cleanText(data.frecuencia, 80);
+        const cliente = cleanText(data.cliente, 80);
+        const rango = cleanText(data.rango, 60);
+
+        if (servicio && servicioSelect) {
+          const match = Array.from(servicioSelect.options).find((opt) => opt.value === servicio);
+          if (match) servicioSelect.value = match.value;
+        }
+        if (mensajeField && !mensajeField.value.trim()) {
+          mensajeField.value = [
+            'Solicitud de cotización formal basada en el cotizador en línea:',
+            `- Servicio: ${servicioLabel}`,
+            `- Área estimada: ${area} m²`,
+            `- Frecuencia: ${frecuencia}`,
+            `- Sector / inmueble: ${cliente}`,
+            `- Rango preliminar visto en web: ${rango}`
+          ].join('\n');
+        }
+        if (prefillNotice && prefillText) {
+          prefillText.textContent = `Cargamos su estimado preliminar (${area} m² · ${rango}). Complete sus datos para enviar la solicitud formal.`;
+          prefillNotice.classList.remove('hidden');
         }
       } catch {
-        // Ignorar si sessionStorage no está disponible
+        // Ignorar si sessionStorage no está disponible o el JSON es inválido
       }
     }
   }
@@ -75,7 +89,7 @@
       feedbackDiv.appendChild(p);
     }
 
-    if (whatsappUrl) {
+    if (whatsappUrl && /^https:\/\/wa\.me\//.test(whatsappUrl)) {
       const link = document.createElement('a');
       link.href = whatsappUrl;
       link.target = '_blank';
@@ -126,7 +140,11 @@
     }
 
     if (!privacidad.checked) {
-      showFeedback('error', 'Aceptación de privacidad requerida', 'Debe aceptar la Política de Privacidad (Ley 172-13) antes de enviar.');
+      showFeedback(
+        'error',
+        'Aceptación de políticas requerida',
+        'Debe aceptar la Política de Privacidad (Ley 172-13) y los Términos de Servicio antes de enviar.'
+      );
       privacidad.focus();
       return false;
     }
@@ -142,11 +160,9 @@
     if (!validateForm()) return;
 
     isSubmitting = true;
-    const originalHtml = submitBtn ? submitBtn.innerHTML : '';
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando solicitud...';
-    }
+    const originalLabel = submitLabel ? submitLabel.textContent : 'Enviar solicitud';
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Enviando solicitud...';
 
     const nombreVal = document.getElementById('nombre').value.trim();
     const servicioVal = servicioSelect.value;
@@ -197,10 +213,8 @@
       );
     } finally {
       isSubmitting = false;
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalHtml;
-      }
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = originalLabel;
     }
   });
 

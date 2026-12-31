@@ -1,4 +1,4 @@
-// Cotizador referencial transparente en RD$ con traspaso automático hacia Contacto y WhatsApp
+// Cotizador referencial transparente en RD$ con control estricto de estado válido y traspaso hacia Contacto/WhatsApp
 
 (function () {
   'use strict';
@@ -55,6 +55,39 @@
     return Math.round(value / 100) * 100;
   }
 
+  function clearStoredQuote() {
+    try {
+      window.sessionStorage.removeItem('as_quote_prefill');
+    } catch {
+      // Silencioso si sessionStorage está restringido
+    }
+  }
+
+  function setActionsEnabled(enabled) {
+    [waBtn, contactBtn].forEach(function (btn) {
+      if (!btn) return;
+      btn.setAttribute('aria-disabled', String(!enabled));
+      btn.classList.toggle('opacity-50', !enabled);
+      btn.classList.toggle('pointer-events-none', !enabled);
+      if (enabled) {
+        btn.removeAttribute('tabindex');
+      } else {
+        btn.setAttribute('tabindex', '-1');
+        btn.setAttribute('href', '#cotizador-form');
+      }
+    });
+  }
+
+  [waBtn, contactBtn].forEach(function (btn) {
+    if (!btn) return;
+    btn.addEventListener('click', function (event) {
+      if (btn.getAttribute('aria-disabled') === 'true') {
+        event.preventDefault();
+        if (areaInput) areaInput.focus();
+      }
+    });
+  });
+
   function applyQueryPreset() {
     const params = new URLSearchParams(window.location.search);
     const svc = params.get('servicio');
@@ -69,13 +102,16 @@
   }
 
   function updateCalculation() {
-    const area = parseFloat(areaInput.value);
-    const isValid = !Number.isNaN(area) && area >= 50 && area <= 50000;
+    const rawValue = areaInput ? areaInput.value.trim() : '';
+    const area = Number(rawValue);
+    const isValid = rawValue !== '' && Number.isFinite(area) && area >= 50 && area <= 50000;
 
     if (!isValid) {
       if (errorBox) errorBox.classList.remove('hidden');
       if (rangoEl) rangoEl.textContent = 'Área fuera de rango';
       if (resumenEl) resumenEl.textContent = 'Ingrese un valor entre 50 m² y 50,000 m².';
+      clearStoredQuote();
+      setActionsEnabled(false);
       return;
     }
 
@@ -138,6 +174,8 @@
       const baseContact = window.location.protocol === 'file:' ? 'contacto.html' : '/contacto';
       contactBtn.href = `${baseContact}?desde=cotizador&servicio=${targetSvc}`;
     }
+
+    setActionsEnabled(true);
   }
 
   document.querySelectorAll('[data-area-preset]').forEach(function (btn) {

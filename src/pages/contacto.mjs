@@ -107,7 +107,7 @@ export function renderContactoPage() {
               </div>
 
               <button type="submit" id="contacto-submit" class="btn-primary w-full sm:w-auto">
-                <span>Enviar solicitud</span>
+                <span id="contacto-submit-label">Enviar solicitud</span>
                 ${icon('arrowRight', 'w-4 h-4')}
               </button>
 

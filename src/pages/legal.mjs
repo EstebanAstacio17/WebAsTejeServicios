@@ -209,8 +209,7 @@ export function renderPrivacidadPage() {
           '<strong>Acceso:</strong> conocer qué datos suyos y qué expedientes técnicos conservamos.',
           '<strong>Rectificación y actualización:</strong> corregir datos de contacto, razón social, dirección o RNC.',
           '<strong>Supresión o revocación:</strong> solicitar la eliminación de datos de contacto no esenciales o dejar de recibir comunicaciones comerciales, respetando únicamente los archivos que debamos conservar por obligación fiscal, sanitaria o por garantía vigente.'
-        ],
-        paragraphsAfter: [],
+        ]
       },
       {
         title: 'Cómo contactarnos por temas de privacidad y actualizaciones',
